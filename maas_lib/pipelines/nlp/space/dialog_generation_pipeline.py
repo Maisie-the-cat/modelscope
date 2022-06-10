@@ -9,7 +9,8 @@ from ...builder import PIPELINES
 __all__ = ['DialogGenerationPipeline']
 
 
-@PIPELINES.register_module(Tasks.dialog_generation, module_name=r'space')
+@PIPELINES.register_module(
+    Tasks.dialog_generation, module_name=r'space-generation')
 class DialogGenerationPipeline(Model):
 
     def __init__(self, model: DialogGenerationModel,

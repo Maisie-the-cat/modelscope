@@ -10,7 +10,8 @@ from .model.model_base import ModelBase
 __all__ = ['DialogGenerationModel']
 
 
-@MODELS.register_module(Tasks.dialog_generation, module_name=r'space')
+@MODELS.register_module(
+    Tasks.dialog_generation, module_name=r'space-generation')
 class DialogGenerationModel(Model):
 
     def __init__(self, model_dir: str, *args, **kwargs):
