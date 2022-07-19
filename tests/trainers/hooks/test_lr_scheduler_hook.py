@@ -13,7 +13,7 @@ from torch.optim.lr_scheduler import MultiStepLR
 from torch.utils.data import Dataset
 
 from modelscope.trainers import build_trainer
-from modelscope.utils.constant import ModelFile
+from modelscope.utils.constant import LogKeys, ModelFile, TrainerStages
 
 
 class DummyDataset(Dataset, metaclass=ABCMeta):
@@ -66,7 +66,7 @@ class LrSchedulerHookTest(unittest.TestCase):
             }
         }
 
-        config_path = os.path.join(self.tmp_dir, 'config.json')
+        config_path = os.path.join(self.tmp_dir, ModelFile.CONFIGURATION)
         with open(config_path, 'w') as f:
             json.dump(json_cfg, f)
 
@@ -86,23 +86,23 @@ class LrSchedulerHookTest(unittest.TestCase):
             trainer.train_dataset, **trainer.cfg.train.get('dataloader', {}))
         trainer.register_optimizers_hook()
 
-        trainer.invoke_hook('before_run')
+        trainer.invoke_hook(TrainerStages.before_run)
         log_lrs = []
         optim_lrs = []
         for _ in range(trainer._epoch, trainer._max_epochs):
-            trainer.invoke_hook('before_train_epoch')
+            trainer.invoke_hook(TrainerStages.before_train_epoch)
             for _, data_batch in enumerate(train_dataloader):
-                trainer.invoke_hook('before_train_iter')
+                trainer.invoke_hook(TrainerStages.before_train_iter)
 
-                log_lrs.append(trainer.log_buffer.output['lr'])
+                log_lrs.append(trainer.log_buffer.output[LogKeys.LR])
                 optim_lrs.append(optimizer.param_groups[0]['lr'])
 
                 trainer.train_step(trainer.model, data_batch)
-                trainer.invoke_hook('after_train_iter')
+                trainer.invoke_hook(TrainerStages.after_train_iter)
 
-            trainer.invoke_hook('after_train_epoch')
+            trainer.invoke_hook(TrainerStages.after_train_epoch)
             trainer._epoch += 1
-        trainer.invoke_hook('after_run')
+        trainer.invoke_hook(TrainerStages.after_run)
 
         iters = 5
         target_lrs = [0.01] * iters * 1 + [0.001] * iters * 2 + [0.0001
@@ -157,23 +157,23 @@ class LrSchedulerHookTest(unittest.TestCase):
             trainer.train_dataset, **trainer.cfg.train.get('dataloader', {}))
         trainer.register_optimizers_hook()
 
-        trainer.invoke_hook('before_run')
+        trainer.invoke_hook(TrainerStages.before_run)
         log_lrs = []
         optim_lrs = []
         for _ in range(trainer._epoch, trainer._max_epochs):
-            trainer.invoke_hook('before_train_epoch')
+            trainer.invoke_hook(TrainerStages.before_train_epoch)
             for _, data_batch in enumerate(train_dataloader):
-                trainer.invoke_hook('before_train_iter')
+                trainer.invoke_hook(TrainerStages.before_train_iter)
 
-                log_lrs.append(round(trainer.log_buffer.output['lr'], 5))
+                log_lrs.append(round(trainer.log_buffer.output[LogKeys.LR], 5))
                 optim_lrs.append(
                     round(trainer.optimizer.param_groups[0]['lr'], 5))
 
                 trainer.train_step(trainer.model, data_batch)
-                trainer.invoke_hook('after_train_iter')
+                trainer.invoke_hook(TrainerStages.after_train_iter)
 
-            trainer.invoke_hook('after_train_epoch')
-        trainer.invoke_hook('after_run')
+            trainer.invoke_hook(TrainerStages.after_train_epoch)
+        trainer.invoke_hook(TrainerStages.after_run)
 
         iters = 5
         target_lrs = [0.004] * iters * 1 + [0.007] * iters * 1 + [
