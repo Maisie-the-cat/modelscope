@@ -21,7 +21,7 @@ logger = get_logger()
 
 
 @PIPELINES.register_module(
-    Tasks.image_classification, module_name=Pipelines.animal_recognation)
+    Tasks.animal_recognition, module_name=Pipelines.animal_recognition)
 class AnimalRecognitionPipeline(Pipeline):
 
     def __init__(self, model: str, **kwargs):
