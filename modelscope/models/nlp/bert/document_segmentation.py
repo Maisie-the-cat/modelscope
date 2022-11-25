@@ -21,16 +21,18 @@ __all__ = ['BertForDocumentSegmentation']
     Tasks.document_segmentation, module_name=Models.bert_for_ds)
 class BertForDocumentSegmentation(Model):
 
-    def __init__(self, model_dir: str, *args, **kwargs):
-        super().__init__(model_dir, *args, **kwargs)
+    def __init__(self, model_dir: str, model_config: Dict[str, Any], *args,
+                 **kwargs):
+        super().__init__(model_dir, model_config, *args, **kwargs)
+        self.model_cfg = model_config
 
     def build_with_config(self, config):
         self.bert_model = BertForDocumentSegmentationBase.from_pretrained(
             self.model_dir, from_tf=False, config=config)
         return self.bert_model
 
-    def forward(self, input: Dict[str, Dict]) -> Dict[str, Any]:
-        pass
+    def forward(self) -> Dict[str, Any]:
+        return self.model_cfg
 
 
 class BertForDocumentSegmentationBase(BertPreTrainedModel):
