@@ -5,9 +5,13 @@ from modelscope.utils.import_utils import LazyImportModule
 
 if TYPE_CHECKING:
     from .video_super_resolution import (VideoReader)
+    from .video_stabilization import (stabilization_preprocessor)
 
 else:
-    _import_structure = {'video_super_resolution': ['VideoReader']}
+    _import_structure = {
+        'video_super_resolution': ['VideoReader'],
+        'video_stabilization': ['stabilization_preprocessor']
+    }
 
     import sys
 
