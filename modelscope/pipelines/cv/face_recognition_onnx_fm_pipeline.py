@@ -35,6 +35,7 @@ class FaceRecognitionOnnxFmPipeline(FaceProcessingBasePipeline):
         Args:
             model: model id on modelscope hub.
         Example:
+        FaceRecognitionOnnxFmPipeline can extract 512-dim feature of mask or non-masked face image.
 
         ```python
         >>> from modelscope.pipelines import pipeline
