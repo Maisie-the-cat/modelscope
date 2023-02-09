@@ -5,10 +5,12 @@ from modelscope.utils.import_utils import LazyImportModule
 
 if TYPE_CHECKING:
     from .image_color_enhance import ImageColorEnhance
+    from .deeplpf import DeepLPFImageColorEnhance
 
 else:
     _import_structure = {
         'image_color_enhance': ['ImageColorEnhance'],
+        'deeplpf': ['DeepLPFImageColorEnhance'],
     }
 
     import sys
