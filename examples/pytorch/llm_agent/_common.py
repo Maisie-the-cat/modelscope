@@ -111,7 +111,7 @@ def select_device(device_ids: List[int]) -> Device:
             [str(d) for d in device_ids])
         assert torch.cuda.is_available(
         ) and torch.cuda.device_count() >= len(device_ids)
-        log_s += f"cuda:{','.join([str(d) for d in device_ids])}"  # e.g. "cuda:1,7,8"
+        log_s += f"cuda:{','.join([str(d) for d in device_ids])}"  # e.g. 'cuda:1,7,8'
         device = 'cuda:0'
     logger.info(log_s)
     return torch.device(device)
@@ -221,7 +221,7 @@ def print_examples(examples: Dict[str, Any], tokenizer) -> None:
     print(f'[INPUT_IDS] {tokenizer.decode(input_ids)}')
     print()
     print(
-        f'[LABLES] {tokenizer.decode([l if l != -100 else 0 for l in labels])}'
+        f'[LABLES] {tokenizer.decode([lb if lb != -100 else 0 for lb in labels])}'
     )
 
 
@@ -334,8 +334,7 @@ def get_chatglm2_model_tokenizer(model_dir: Optional[str] = None,
                                  load_model: bool = True):
     if model_dir is None:
         model_id = 'ZhipuAI/chatglm2-6b'
-        model_revision = 'v1.0.3'
-        model_dir = snapshot_download(model_id, model_revision)
+        model_dir = snapshot_download(model_id, None)
     #
     config = read_config(model_dir)
     config['model'] = ConfigDict({'type': 'chatglm2-6b'})
@@ -355,7 +354,7 @@ def make_dataset(
                                             Dict[str, Any]]
 ) -> MyDataset:
     """
-    split: Literal["train", "validation"]
+    split: Literal['train', 'validation']
     """
     dataset = MsDataset.load(
         'modelscope/ms_hackathon_23_agent_train_dev', split=split)
